@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Thrivex Natural Farms — Pure. Vedic. Natural.</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --ivory:#faf6ef;
+  --warm:#f2ead8;
+  --earth:#2e1f0e;
+  --brown:#5c3d1e;
+  --green:#2a4a2e;
+  --green-light:#3d6b42;
+  --gold:#c8922a;
+  --gold-light:#e8b84b;
+  --cream:#fffdf8;
+  --mid:#8c7355;
+  --line:rgba(90,60,20,.12);
+  --line-green:rgba(42,74,46,.15);
+}
+html{scroll-behavior:smooth;}
+body{background:var(--ivory);color:var(--earth);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;cursor:none;}
+
+/* CURSOR */
+.cur{position:fixed;width:10px;height:10px;background:var(--green);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
+.cur-r{position:fixed;width:38px;height:38px;border:1.5px solid var(--green);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.35;transition:width .35s,height .35s,opacity .35s;}
+
+/* TICKER */
+.ticker{background:var(--green);padding:10px 0;overflow:hidden;white-space:nowrap;}
+.ticker-inner{display:inline-flex;gap:0;animation:ticker 28s linear infinite;}
+.ticker-item{font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.75);padding:0 40px;}
+.ticker-item span{color:var(--gold-light);margin-right:10px;}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* NAV */
+nav{position:fixed;top:36px;left:0;right:0;z-index:500;padding:0 60px;display:flex;justify-content:space-between;align-items:center;transition:top .4s,background .4s,padding .4s,box-shadow .4s;}
+nav.scrolled{top:0;background:rgba(250,246,239,.97);backdrop-filter:blur(16px);padding:14px 60px;box-shadow:0 2px 30px rgba(46,31,14,.07);}
+.logo{display:flex;flex-direction:column;text-decoration:none;}
+.logo-main{font-family:'Lora',serif;font-size:1.2rem;font-weight:500;color:var(--green);letter-spacing:.04em;}
+.logo-main span{color:var(--gold);}
+.logo-sub{font-size:.55rem;letter-spacing:.28em;text-transform:uppercase;color:var(--mid);margin-top:1px;}
+nav ul{list-style:none;display:flex;gap:36px;align-items:center;}
+nav ul a{text-decoration:none;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--brown);transition:color .3s;}
+nav ul a:hover{color:var(--green);}
+.nav-wa{display:flex;align-items:center;gap:8px;padding:10px 22px;background:var(--green);color:#fff!important;font-size:.6rem!important;letter-spacing:.2em!important;transition:background .3s!important;}
+.nav-wa:hover{background:var(--green-light)!important;}
+.nav-wa svg{width:14px;height:14px;fill:#fff;}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;}
+.hero-left{background:var(--green);display:flex;flex-direction:column;justify-content:center;padding:140px 70px 80px;position:relative;overflow:hidden;}
+.hero-left::before{content:'';position:absolute;top:-80px;right:-80px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.04);}
+.hero-left::after{content:'';position:absolute;bottom:-60px;left:-60px;width:240px;height:240px;border-radius:50%;background:rgba(200,146,42,.08);}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:8px 18px;font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-light);width:fit-content;margin-bottom:28px;opacity:0;animation:fadeUp .8s .3s forwards;}
+.hero h1{font-family:'Lora',serif;font-weight:400;font-size:clamp(2.8rem,5vw,5rem);line-height:1.05;color:#fff;opacity:0;animation:fadeUp .9s .5s forwards;}
+.hero h1 em{font-style:italic;color:var(--gold-light);}
+.hero-desc{margin-top:24px;font-size:.85rem;line-height:1.9;color:rgba(255,255,255,.6);max-width:380px;opacity:0;animation:fadeUp .9s .75s forwards;}
+.hero-trust{display:flex;gap:28px;margin-top:40px;padding-top:32px;border-top:1px solid rgba(255,255,255,.12);opacity:0;animation:fadeUp .9s .95s forwards;}
+.trust-item{display:flex;flex-direction:column;gap:4px;}
+.trust-num{font-family:'Lora',serif;font-size:1.6rem;color:var(--gold-light);}
+.trust-label{font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.45);}
+.hero-cta{display:flex;gap:14px;margin-top:36px;opacity:0;animation:fadeUp .9s 1.1s forwards;}
+.btn-wa{display:inline-flex;align-items:center;gap:10px;padding:15px 34px;background:var(--gold);color:var(--earth);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;font-family:'DM Sans',sans-serif;font-weight:500;text-decoration:none;transition:background .3s;}
+.btn-wa:hover{background:var(--gold-light);}
+.btn-wa svg{width:16px;height:16px;fill:currentColor;}
+.btn-outline{display:inline-flex;align-items:center;padding:15px 34px;border:1px solid rgba(255,255,255,.3);color:rgba(255,255,255,.8);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:border-color .3s,color .3s;}
+.btn-outline:hover{border-color:var(--gold-light);color:var(--gold-light);}
+.hero-right{position:relative;overflow:hidden;}
+.hero-img{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1530099486328-e021101a494a?w=1000&q=85') center/cover;transition:transform 8s ease;transform:scale(1.04);}
+.hero-img.loaded{transform:scale(1);}
+.hero-right-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(42,74,46,.25) 0%,transparent 40%);}
+.hero-tag-float{position:absolute;bottom:48px;left:36px;background:rgba(250,246,239,.95);padding:16px 22px;backdrop-filter:blur(8px);}
+.htf-label{font-size:.55rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mid);}
+.htf-val{font-family:'Lora',serif;font-size:1rem;color:var(--green);margin-top:3px;}
+
+/* MARQUEE STRIP */
+.marquee-strip{background:var(--warm);padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;}
+.marquee-inner{display:inline-flex;animation:ticker 20s linear infinite;}
+.marquee-item{font-family:'Lora',serif;font-style:italic;font-size:1rem;color:var(--green);padding:0 32px;display:flex;align-items:center;gap:12px;}
+.marquee-dot{width:5px;height:5px;background:var(--gold);border-radius:50%;flex-shrink:0;}
+
+/* WHY US */
+.why{padding:100px 60px;}
+.why-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:64px;}
+.eyebrow{font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.sec-title{font-family:'Lora',serif;font-weight:400;font-size:clamp(1.8rem,3.5vw,3rem);line-height:1.2;}
+.sec-title em{font-style:italic;color:var(--green);}
+.why-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;}
+.why-card{padding:40px 28px;background:var(--cream);border:1px solid var(--line);transition:background .4s,border-color .4s,transform .4s;}
+.why-card:hover{background:var(--green);border-color:var(--green);transform:translateY(-4px);}
+.why-icon{font-size:1.8rem;margin-bottom:20px;display:block;}
+.why-name{font-family:'Lora',serif;font-size:1rem;font-weight:500;margin-bottom:10px;transition:color .4s;}
+.why-card:hover .why-name{color:#fff;}
+.why-text{font-size:.73rem;line-height:1.8;color:var(--mid);transition:color .4s;}
+.why-card:hover .why-text{color:rgba(255,255,255,.65);}
+
+/* PRODUCTS */
+.products{padding:100px 60px;background:var(--warm);}
+.products-head{text-align:center;margin-bottom:64px;}
+.products-head p{max-width:480px;margin:16px auto 0;font-size:.82rem;line-height:1.9;color:var(--mid);}
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.prod-card{background:var(--cream);border:1px solid var(--line);overflow:hidden;transition:box-shadow .4s,transform .4s;}
+.prod-card:hover{box-shadow:0 20px 60px rgba(46,31,14,.1);transform:translateY(-6px);}
+.prod-img-wrap{position:relative;overflow:hidden;aspect-ratio:4/3;}
+.prod-img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+.prod-card:hover .prod-img{transform:scale(1.06);}
+.prod-badge{position:absolute;top:16px;left:16px;background:var(--green);color:#fff;font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;padding:5px 12px;}
+.prod-body{padding:28px 28px 24px;}
+.prod-name{font-family:'Lora',serif;font-size:1.25rem;font-weight:500;margin-bottom:8px;}
+.prod-tagline{font-size:.75rem;color:var(--mid);line-height:1.7;margin-bottom:16px;}
+.prod-perks{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px;}
+.perk{font-size:.58rem;letter-spacing:.1em;padding:4px 10px;background:rgba(42,74,46,.08);color:var(--green);border-radius:2px;}
+.prod-footer{display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid var(--line);}
+.prod-price{font-family:'Lora',serif;font-size:1.3rem;color:var(--green);}
+.prod-price span{font-size:.7rem;font-family:'DM Sans',sans-serif;color:var(--mid);margin-left:4px;}
+.prod-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:var(--gold);color:var(--earth);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;font-family:'DM Sans',sans-serif;font-weight:500;transition:background .3s;}
+.prod-btn:hover{background:var(--gold-light);}
+.prod-btn svg{width:13px;height:13px;fill:currentColor;}
+
+/* PROCESS */
+.process{padding:100px 60px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.process-img{position:relative;}
+.process-img-main{width:100%;aspect-ratio:4/5;object-fit:cover;}
+.process-img-badge{position:absolute;bottom:-24px;right:-24px;background:var(--green);padding:28px 32px;color:#fff;}
+.pib-num{font-family:'Lora',serif;font-size:2.5rem;color:var(--gold-light);}
+.pib-text{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-top:4px;}
+.process-content{display:flex;flex-direction:column;gap:32px;}
+.process-step{display:flex;gap:20px;align-items:flex-start;padding:24px;border:1px solid var(--line);transition:background .3s,border-color .3s;}
+.process-step:hover{background:var(--green);border-color:var(--green);}
+.step-num{font-family:'Lora',serif;font-size:1.4rem;color:var(--gold);min-width:36px;transition:color .3s;}
+.process-step:hover .step-num{color:var(--gold-light);}
+.step-body h4{font-family:'Lora',serif;font-size:1rem;font-weight:500;margin-bottom:6px;transition:color .3s;}
+.process-step:hover .step-body h4{color:#fff;}
+.step-body p{font-size:.75rem;line-height:1.8;color:var(--mid);transition:color .3s;}
+.process-step:hover .step-body p{color:rgba(255,255,255,.6);}
+
+/* TESTIMONIALS */
+.testimonials{padding:100px 60px;background:var(--green);text-align:center;}
+.testimonials .eyebrow{color:var(--gold-light);}
+.testimonials .sec-title{color:#fff;}
+.testimonials .sec-title em{color:var(--gold-light);}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px;}
+.testi-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:36px 32px;text-align:left;transition:background .3s;}
+.testi-card:hover{background:rgba(255,255,255,.1);}
+.testi-stars{color:var(--gold-light);font-size:.75rem;letter-spacing:.15em;margin-bottom:18px;}
+.testi-text{font-family:'Lora',serif;font-style:italic;font-size:.95rem;color:rgba(255,255,255,.8);line-height:1.8;margin-bottom:24px;}
+.testi-author{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.4);}
+.testi-prod{color:var(--gold-light);margin-left:6px;}
+
+/* FARM STORY */
+.farm-story{display:grid;grid-template-columns:1fr 1fr;}
+.story-img{position:relative;overflow:hidden;min-height:540px;}
+.story-img-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1000&q=80') center/cover;transition:transform .8s ease;}
+.story-img:hover .story-img-bg{transform:scale(1.04);}
+.story-content{background:var(--warm);padding:100px 80px;display:flex;flex-direction:column;justify-content:center;gap:24px;}
+.story-content p{font-size:.83rem;line-height:2;color:var(--mid);}
+.story-list{list-style:none;display:flex;flex-direction:column;gap:14px;margin-top:8px;}
+.story-list li{display:flex;align-items:center;gap:14px;font-size:.78rem;color:var(--brown);}
+.story-list li::before{content:'✦';color:var(--gold);font-size:.65rem;flex-shrink:0;}
+
+/* ORDER CTA */
+.order-cta{padding:100px 60px;text-align:center;position:relative;overflow:hidden;}
+.order-cta::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1800&q=80') center/cover;filter:brightness(.15) saturate(.5);}
+.order-content{position:relative;z-index:2;color:#fff;}
+.order-content .eyebrow{color:var(--gold-light);}
+.order-content h2{font-family:'Lora',serif;font-weight:400;font-size:clamp(2rem,5vw,4.2rem);line-height:1.15;margin:16px 0 12px;}
+.order-content h2 em{font-style:italic;color:var(--gold-light);}
+.order-content p{font-size:.85rem;color:rgba(255,255,255,.55);margin-bottom:40px;max-width:440px;margin-left:auto;margin-right:auto;line-height:1.9;}
+.order-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+
+/* FAQ */
+.faq{padding:100px 60px;max-width:860px;margin:0 auto;}
+.faq-list{margin-top:48px;display:flex;flex-direction:column;gap:2px;}
+.faq-item{border:1px solid var(--line);}
+.faq-q{padding:20px 24px;display:flex;justify-content:space-between;align-items:center;cursor:none;font-size:.85rem;font-weight:400;letter-spacing:.03em;transition:background .3s;}
+.faq-q:hover{background:rgba(42,74,46,.04);}
+.faq-icon{color:var(--gold);font-size:1.1rem;transition:transform .3s;flex-shrink:0;}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s;}
+.faq-a p{padding:0 24px;font-size:.78rem;line-height:1.9;color:var(--mid);}
+.faq-item.open .faq-a{max-height:200px;padding-bottom:20px;}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.faq-item.open{border-color:var(--green);}
+
+/* FOOTER */
+footer{background:var(--earth);padding:70px 60px 40px;}
+.footer-top{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:60px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.07);}
+.f-logo .logo-main{color:#fff;}
+.f-logo .logo-sub{color:rgba(255,255,255,.35);}
+.f-tagline{font-size:.78rem;line-height:1.9;color:rgba(255,255,255,.35);margin-top:16px;max-width:240px;}
+.f-head{font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;}
+.f-links{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.f-links a{text-decoration:none;font-size:.75rem;color:rgba(255,255,255,.35);transition:color .3s;letter-spacing:.04em;}
+.f-links a:hover{color:var(--gold-light);}
+.f-wa{display:flex;align-items:center;gap:10px;padding:12px 20px;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.25);color:rgba(37,211,102,.9);text-decoration:none;font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;transition:background .3s;margin-top:8px;}
+.f-wa:hover{background:rgba(37,211,102,.2);}
+.f-wa svg{width:15px;height:15px;fill:currentColor;}
+.footer-bottom{padding-top:28px;display:flex;justify-content:space-between;align-items:center;}
+.footer-bottom p{font-size:.6rem;letter-spacing:.14em;color:rgba(255,255,255,.2);}
+.footer-bottom a{color:var(--gold);text-decoration:none;transition:opacity .3s;}
+.footer-bottom a:hover{opacity:.7;}
+
+/* ANIMATIONS */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+
+@media(max-width:1000px){
+  nav{padding:0 24px;}
+  nav.scrolled{padding:12px 24px;}
+  nav ul{display:none;}
+  .hero{grid-template-columns:1fr;}
+  .hero-left{padding:120px 32px 60px;}
+  .hero-right{height:50vw;}
+  .why-grid{grid-template-columns:repeat(2,1fr);}
+  .products-grid{grid-template-columns:1fr 1fr;}
+  .process{grid-template-columns:1fr;padding:80px 32px;}
+  .process-img-badge{right:0;bottom:-16px;}
+  .testi-grid{grid-template-columns:1fr;}
+  .farm-story{grid-template-columns:1fr;}
+  .story-img{min-height:300px;}
+  .story-content{padding:60px 32px;}
+  footer{padding:48px 24px 24px;}
+  .footer-top{grid-template-columns:1fr 1fr;gap:32px;}
+  .why,.products,.testimonials,.order-cta,.faq{padding:70px 24px;}
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner" id="tickerInner">
+    <span class="ticker-item"><span>✦</span> A2 Cow Milk</span>
+    <span class="ticker-item"><span>✦</span> Bilona Ghee</span>
+    <span class="ticker-item"><span>✦</span> Fresh Butter</span>
+    <span class="ticker-item"><span>✦</span> Desi Paneer</span>
+    <span class="ticker-item"><span>✦</span> Chemical Free</span>
+    <span class="ticker-item"><span>✦</span> Farm to Doorstep</span>
+    <span class="ticker-item"><span>✦</span> No Preservatives</span>
+    <span class="ticker-item"><span>✦</span> Vedic Methods</span>
+    <span class="ticker-item"><span>✦</span> A2 Cow Milk</span>
+    <span class="ticker-item"><span>✦</span> Bilona Ghee</span>
+    <span class="ticker-item"><span>✦</span> Fresh Butter</span>
+    <span class="ticker-item"><span>✦</span> Desi Paneer</span>
+    <span class="ticker-item"><span>✦</span> Chemical Free</span>
+    <span class="ticker-item"><span>✦</span> Farm to Doorstep</span>
+    <span class="ticker-item"><span>✦</span> No Preservatives</span>
+    <span class="ticker-item"><span>✦</span> Vedic Methods</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="logo" href="#">
+    <div class="logo-main">Thrivex <span>Natural Farms</span></div>
+    <div class="logo-sub">Pure · Vedic · Natural</div>
+  </a>
+  <ul>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#process">Our Process</a></li>
+    <li><a href="#story">Our Farm</a></li>
+    <li><a href="https://wa.me/919392376559?text=Hello%20Thrivex%20Natural%20Farms!%20I%27d%20like%20to%20order%20your%20products." target="_blank" class="nav-wa"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Order Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">✦ 100% Natural · Chemical Free</div>
+    <h1>Pure <em>nature</em>,<br/>on your table</h1>
+    <p class="hero-desc">From our desi cows to your doorstep — A2 milk, Bilona ghee, butter, and more. Crafted with Vedic wisdom. No additives, ever.</p>
+    <div class="hero-trust">
+      <div class="trust-item"><div class="trust-num">500+</div><div class="trust-label">Happy Families</div></div>
+      <div class="trust-item"><div class="trust-num">100%</div><div class="trust-label">Chemical Free</div></div>
+      <div class="trust-item"><div class="trust-num">A2</div><div class="trust-label">Desi Cow Milk</div></div>
+    </div>
+    <div class="hero-cta">
+      <a class="btn-wa" href="https://wa.me/919392376559?text=Hello%20Thrivex%20Natural%20Farms!%20I%27d%20like%20to%20order%20your%20products.%20Please%20share%20the%20product%20list." target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Order on WhatsApp
+      </a>
+      <a class="btn-outline" href="#products">See Products</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img" id="heroImg"></div>
+    <div class="hero-right-overlay"></div>
+    <div class="hero-tag-float">
+      <div class="htf-label">Daily Fresh Delivery</div>
+      <div class="htf-val">Hyderabad & surrounds</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span class="marquee-item"><span class="marquee-dot"></span>A2 Cow Milk</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Bilona Ghee</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Farm Fresh Butter</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Desi Paneer</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Buffalo Milk</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Curd & Buttermilk</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>A2 Cow Milk</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Bilona Ghee</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Farm Fresh Butter</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Desi Paneer</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Buffalo Milk</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Curd & Buttermilk</span>
+  </div>
+</div>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="why-top reveal">
+    <div>
+      <p class="eyebrow">Why Thrivex Natural Farms</p>
+      <h2 class="sec-title">The purest promise,<br/><em>every single time</em></h2>
+    </div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal"><span class="why-icon">🐄</span><div class="why-name">Desi A2 Cows</div><p class="why-text">Our cows roam freely on clean pastures, fed chemical-free fodder with love and care.</p></div>
+    <div class="why-card reveal" style="transition-delay:.08s"><span class="why-icon">🧈</span><div class="why-name">Bilona Method</div><p class="why-text">Ancient Vedic churning — slow, mindful, preserving every nutrient nature intended.</p></div>
+    <div class="why-card reveal" style="transition-delay:.16s"><span class="why-icon">🚫</span><div class="why-name">Zero Chemicals</div><p class="why-text">No hormones, no preservatives, no additives. Just pure, honest dairy products.</p></div>
+    <div class="why-card reveal" style="transition-delay:.24s"><span class="why-icon">🌿</span><div class="why-name">Organic Fodder</div><p class="why-text">Self-cultivated grass and hay — what the cow eats reflects in every drop of milk.</p></div>
+    <div class="why-card reveal" style="transition-delay:.32s"><span class="why-icon">🚚</span><div class="why-name">Farm to Door</div><p class="why-text">Harvested fresh and delivered daily to your home — freshness you can taste.</p></div>
+    <div class="why-card reveal" style="transition-delay:.4s"><span class="why-icon">♻️</span><div class="why-name">Eco Packaging</div><p class="why-text">We honor the earth with sustainable, eco-friendly packaging at every step.</p></div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="products-head reveal">
+    <p class="eyebrow">Our Products</p>
+    <h2 class="sec-title">From the farm, <em>for your family</em></h2>
+    <p>Every product is crafted with the same Vedic wisdom, the same desi cows, and the same promise — pure, natural, and wholesome.</p>
+  </div>
+  <div class="products-grid">
+
+    <!-- Cow Milk -->
+    <div class="prod-card reveal">
+      <div class="prod-img-wrap">
+        <img class="prod-img" src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=600&q=80" alt="A2 Cow Milk"/>
+        <div class="prod-badge">Best Seller</div>
+      </div>
+      <div class="prod-body">
+        <div class="prod-name">A2 Desi Cow Milk</div>
+        <p class="prod-tagline">Fresh, raw A2 milk from free-grazing desi cows. Rich in protein, calcium, and natural immunity boosters.</p>
+        <div class="prod-perks"><span class="perk">A2 Protein</span><span class="perk">No Additives</span><span class="perk">Daily Fresh</span></div>
+        <div class="prod-footer">
+          <div class="prod-price">₹80 <span>/ litre</span></div>
+          <a class="prod-btn" href="https://wa.me/919392376559?text=Hello%20Thrivex%20Natural%20Farms!%20I%27d%20like%20to%20order%20A2%20Desi%20Cow%20Milk.%20Please%20share%20details." target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Order Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bilona Ghee -->
+    <div class="prod-card reveal" style="transition-delay:.1s">
+      <div class="prod-img-wrap">
+        <img class="prod-img" src="https://images.unsplash.com/photo-1588315029754-2dd089d39a1a?w=600&q=80" alt="Bilona Ghee"/>
+        <div class="prod-badge">Premium</div>
+      </div>
+      <div class="prod-body">
+        <div class="prod-name">Bilona A2 Ghee</div>
+        <p class="prod-tagline">Crafted by the ancient Vedic Bilona method. Slow-churned, golden, and packed with omega-3s and fat-soluble vitamins.</p>
+        <div class="prod-perks"><span class="perk">Bilona Method</span><span class="perk">Omega-3 Rich</span><span class="perk">Preservative Free</span></div>
+        <div class="prod-footer">
+          <div class="prod-price">₹900 <span>/ 500ml</span></div>
+          <a class="prod-btn" href="https://wa.me/919392376559?text=Hello%20Thrivex%20Natural%20Farms!%20I%27d%20like%20to%20order%20Bilona%20A2%20Ghee.%20Please%20share%20details." target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Order Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Butter -->
+    <div class="prod-card reveal" style="transition-delay:.2s">
+      <div class="prod-img-wrap">
+        <img class="prod-img" src="https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?w=600&q=80" alt="Farm Butter"/>
+      </div>
+      <div class="prod-body">
+        <div class="prod-name">Farm Fresh Butter</div>
+        <p class="prod-tagline">Hand-churned white butter from pure A2 cream. Silky, flavourful, and free from any salt or preservatives.</p>
+        <div class="prod-perks"><span class="perk">Hand Churned</span><span class="perk">Unsalted</span><span class="perk">Pure Cream</span></div>
+        <div class="prod-footer">
+          <div class="prod-price">₹320 <span>/ 250g</span></div>
+          <a class="prod-btn" href="https://wa.me/919392376559?text=Hello%20Thrivex%20Natural%20Farms!%20I%27d%20like%20to%20order%20Farm%20Fresh%20Butter.%20Please%20share%20details." target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Order Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Buffalo Milk -->
+    <div class="prod-card reveal" style="transition-delay:.3s">
+      <div class="prod-img-wrap">
+        <img class="prod-img" src="https://images.unsplash.com/photo-1600788886242-5c96aabe3757?w=600&q=80" alt="Buffalo Milk"/>
+      </div>
+      <div class="prod-body">
+        <div class="prod-name">Buffalo Milk</div>
+        <p class="prod-tagline">Thick, creamy buffalo milk from our well-cared desi buffaloes. High in fat and naturally rich in calcium.</p>
+        <div class="prod-perks"><span class="perk">High Fat</span><span class="perk">Calcium Rich</span><span class="perk">Daily Fresh</span></div>
+        <div class="prod-footer">
+          <div class="prod-price">₹70 <span>/ litre</span></div>
+          <a class="prod-btn" href="https://wa.me/919392376559?text=Hello%20Thrivex%20Natural%20Farms!%20I%27d%20like%20to%20order%20Buffalo%20Milk.%20Please%20share%20details." target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Order Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Paneer -->
+    <div class="prod-card reveal" style="transition-delay:.4s">
+      <div class="prod-img-wrap">
+        <img class="prod-img" src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600&q=80" alt="Paneer"/>
+      </div>
+      <div class="prod-body">
+        <div class="prod-name">Desi Paneer</div>
+        <p class="prod-tagline">Soft, fresh paneer made from pure A2 milk. No stabilisers, no additives — just milk and a touch of lemon.</p>
+        <div class="prod-perks"><span class="perk">A2 Milk</span><span class="perk">Protein Rich</span><span class="perk">Same-day Fresh</span></div>
+        <div class="prod-footer">
+          <div class="prod-price">₹280 <span>/ 250g</span></div>
+          <a class="prod-btn" href="https://wa.me/919392376559?text=Hello%20Thrivex%20Natural%20Farms!%20I%27d%20like%20to%20order%20Desi%20Paneer.%20Please%20share%20details." target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.798-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Order Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Curd -->
+    <div class="prod-card reveal" style="transition-delay:.5s">
+      <div class="prod-img-wrap">
+        <img class="prod-img" src="https://images.unsplash.com/photo-1570696516188-ade861b84a49?w=600&q=80" alt="Curd"/>
+      </div>
+      <div class="prod-body">
+        <div class="prod-name">Curd & Buttermilk</div>
+        <p class="prod-tagline">Naturally set curd with live cultures from pure A2 milk. Great for digestion, immunity, and daily wellness.</p>
+        <div class="prod-perks"><span class="perk">Live Cultures</span><span class="perk">Probiotic</span><span class="perk">Gut Health</span></div>
+        <div class="prod-footer">
+          <div class="prod-price">₹60 <span>/ 500ml</span></div>
+          <a class="prod-btn" href="https://wa.me/919392376559?text=Hello%20Thrivex%20Natural%20Farms!%20I%27d%20like%20to%20order%20Curd%20%26%20Buttermilk.%20Please%20share%20details." target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Order Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="process-img reveal">
+    <img class="process-img-main" src="https://images.unsplash.com/photo-1516467508483-a7212febe31a?w=800&q=80" alt="Our process"/>
+    <div class="process-img-badge">
+      <div class="pib-num">5+</div>
+      <div class="pib-text">Years of<br/>pure tradition</div>
+    </div>
+  </div>
+  <div class="process-content reveal" style="transition-delay:.15s">
+    <div>
+      <p class="eyebrow">How We Make It</p>
+      <h2 class="sec-title">Vedic wisdom in <em>every drop</em></h2>
+    </div>
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <div class="step-body"><h4>Happy, Free-grazing Cows</h4><p>Our desi cows live on open pastures, fed only natural, chemical-free grass and fodder. A happy cow gives the purest milk.</p></div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <div class="step-body"><h4>Gentle, Morning Milking</h4><p>Milked by hand every morning under hygienic conditions — no machines, no stress on the animal, no compromise on quality.</p></div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <div class="step-body"><h4>Bilona Churning for Ghee</h4><p>Milk is cultured into curd, then churned the ancient Bilona way — slowly by hand — to extract pure, golden A2 ghee.</p></div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <div class="step-body"><h4>Fresh to Your Doorstep</h4><p>Packed in eco-friendly containers and delivered fresh — no cold chains, no warehouses, just farm-to-home goodness.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <p class="eyebrow">What Our Customers Say</p>
+  <h2 class="sec-title">Stories of <em>pure goodness</em></h2>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"The ghee is absolutely divine — golden, aromatic, and tastes exactly like my grandmother used to make. You can truly feel the difference of the Bilona method."</div>
+      <div class="testi-author">Sunita Reddy <span class="testi-prod">· Bilona Ghee</span></div>
+    </div>
+    <div class="testi-card reveal" style="transition-delay:.1s">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"We switched our entire family to Thrivex A2 milk and the change was immediate. My kids love the taste and I love knowing exactly what they're drinking."</div>
+      <div class="testi-author">Ramesh K. <span class="testi-prod">· A2 Cow Milk</span></div>
+    </div>
+    <div class="testi-card reveal" style="transition-delay:.2s">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"The paneer is softer and tastier than anything I've bought in a store. And the butter — oh the butter. Pure white gold. Will never go back."</div>
+      <div class="testi-author">Meera S. <span class="testi-prod">· Paneer & Butter</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FARM STORY -->
+<section class="farm-story" id="story">
+  <div class="story-img">
+    <div class="story-img-bg"></div>
+  </div>
+  <div class="story-content reveal">
+    <p class="eyebrow">Our Farm Story</p>
+    <h2 class="sec-title">Rooted in <em>tradition</em></h2>
+    <p>Thrivex Natural Farms was born from a simple belief — that every family deserves to eat the way our ancestors did. Pure, honest, and straight from the land.</p>
+    <p>Nestled on the outskirts of Hyderabad, our farm is home to a family of desi Gir cows and buffaloes, tended to with the same love you give your own.</p>
+    <ul class="story-list">
+      <li>Self-cultivated, chemical-free pastures</li>
+      <li>No hormonal injections, ever</li>
+      <li>Traditional Bilona method for all ghee</li>
+      <li>Daily fresh delivery across Hyderabad</li>
+      <li>Eco-friendly, sustainable packaging</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ORDER CTA -->
+<section class="order-cta">
+  <div class="order-content">
+    <p class="eyebrow">Start Your Order</p>
+    <h2>Taste the <em>difference</em><br/>of real, pure food</h2>
+    <p>Message us on WhatsApp to place your order, ask questions, or set up a daily milk subscription for your family.</p>
+    <div class="order-btns">
+      <a class="btn-wa" href="https://wa.me/919392376559?text=Hello%20Thrivex%20Natural%20Farms!%20I%27d%20like%20to%20place%20an%20order.%20Please%20share%20your%20full%20product%20list%20with%20prices." target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Order on WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="reveal" style="text-align:center;margin-bottom:0;">
+    <p class="eyebrow">Common Questions</p>
+    <h2 class="sec-title">Everything you <em>want to know</em></h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q">What makes your A2 milk different from regular milk? <span class="faq-icon">+</span></div>
+      <div class="faq-a"><p>Our A2 milk comes from pure desi Gir cows, which naturally produce only A2 beta-casein protein — easier to digest and richer in nutrients. Regular market milk often contains A1 protein from hybrid cows, which can cause digestive discomfort.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What is the Bilona method for making ghee? <span class="faq-icon">+</span></div>
+      <div class="faq-a"><p>The Bilona method is an ancient Vedic process where A2 milk is first cultured into curd, then hand-churned using a wooden churner to extract butter, which is then slow-cooked into golden ghee. This preserves all nutrients and gives a richer flavour than the direct cream method.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Do you deliver daily? What areas do you cover? <span class="faq-icon">+</span></div>
+      <div class="faq-a"><p>Yes, we deliver fresh every morning across Hyderabad and surrounding areas. Contact us on WhatsApp to check if your location is covered and to set up a daily subscription.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Are your products free from preservatives and chemicals? <span class="faq-icon">+</span></div>
+      <div class="faq-a"><p>Absolutely. Every product from Thrivex Natural Farms is 100% free from preservatives, artificial additives, hormonal injections, and chemicals of any kind. What you get is pure, honest food.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How do I place an order? <span class="faq-icon">+</span></div>
+      <div class="faq-a"><p>Simply click any "Order Now" button on this page and it will open a WhatsApp chat with us. You can also message us directly at +91 93923 76559. We'll confirm your order and delivery time within minutes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="f-logo">
+      <div class="logo-main">Thrivex <span style="color:var(--gold)">Natural Farms</span></div>
+      <div class="logo-sub" style="color:rgba(255,255,255,.3);font-size:.52rem;letter-spacing:.22em;margin-top:4px;">Pure · Vedic · Natural</div>
+      <p class="f-tagline">From our desi cows to your family's table — pure, honest dairy with zero compromise.</p>
+      <a class="f-wa" href="https://wa.me/919392376559?text=Hello%20Thrivex%20Natural%20Farms!%20I%27d%20like%20to%20order." target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        +91 93923 76559
+      </a>
+    </div>
+    <div>
+      <p class="f-head">Products</p>
+      <ul class="f-links">
+        <li><a href="#products">A2 Cow Milk</a></li>
+        <li><a href="#products">Bilona Ghee</a></li>
+        <li><a href="#products">Farm Butter</a></li>
+        <li><a href="#products">Buffalo Milk</a></li>
+        <li><a href="#products">Desi Paneer</a></li>
+        <li><a href="#products">Curd & Buttermilk</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="f-head">Navigate</p>
+      <ul class="f-links">
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#process">Our Process</a></li>
+        <li><a href="#story">Our Farm</a></li>
+        <li><a href="#products">All Products</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="f-head">Contact</p>
+      <ul class="f-links">
+        <li><a href="https://wa.me/919392376559" target="_blank">WhatsApp Us</a></li>
+        <li><a href="tel:+919392376559">+91 93923 76559</a></li>
+        <li><a href="#products">Place an Order</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Thrivex Natural Farms · Hyderabad · All Rights Reserved</p>
+    <p>Built by <a href="https://thriveslabs.in" target="_blank">Thrivex Labs</a></p>
+  </div>
+</footer>
+
+<script>
+// Cursor
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function a(){cur.style.left=mx+'px';cur.style.top=my+'px';rx+=(mx-rx)*.1;ry+=(my-ry)*.1;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(a);})();
+
+// Nav scroll
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60));
+
+// Hero image load animation
+setTimeout(()=>document.getElementById('heroImg').classList.add('loaded'),100);
+
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// FAQ accordion
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click',()=>{
+    const item=q.parentElement;
+    const wasOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!wasOpen)item.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
